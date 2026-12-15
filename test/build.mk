@@ -118,6 +118,7 @@ test-list-host += system
 test-list-host += tablet_broken_sensor
 test-list-host += tablet_no_sensor
 test-list-host += thermal
+test-list-host += thermal_halt
 test-list-host += timer
 test-list-host += timer_dos
 test-list-host += uart
@@ -306,6 +307,7 @@ system_is_locked-y=system_is_locked.o
 tablet_broken_sensor-y=tablet_broken_sensor.o
 tablet_no_sensor-y=tablet_no_sensor.o
 thermal-y=thermal.o
+thermal_halt-y=thermal_halt.o
 timer_calib-y=timer_calib.o
 timer_dos-y=timer_dos.o
 timer-y=timer.o
@@ -378,3 +380,7 @@ run-genvif_test:
 # This test requires C++ exceptions to be enabled.
 $(out)/RW/test/exception.o: CXXFLAGS+=-fexceptions
 $(out)/RO/test/exception.o: CXXFLAGS+=-fexceptions
+
+ifeq ($(PROJECT),thermal_halt)
+includes-y+=zephyr/program/framework/include
+endif

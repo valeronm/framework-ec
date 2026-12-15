@@ -139,6 +139,13 @@
 			rpm_max = <6100>;
 		};
 	};
+
+	named-bbram-regions {
+		thermal_halt {
+			offset = <0x4f>;
+			size = <0x0c>;
+		};
+	};
 };
 
 &i2c3_0 {

@@ -759,4 +759,12 @@ struct ec_response_get_pd_partner_id {
 	uint8_t valid;
 } __ec_align1;
 
+/*****************************************************************************/
+/*
+ * Get the thermal halt record: the last halt and the last over-limit spike
+ * too short to halt, kept across EC resets. Answers struct
+ * thermal_halt_record from thermal_halt.h.
+ */
+#define EC_CMD_GET_THERMAL_HALT_RECORD 0x3E2D
+
 #endif /* __BOARD_HOST_COMMAND_H */

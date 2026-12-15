@@ -328,7 +328,7 @@ int board_discharge_on_ac(int enabled);
 #define CONFIG_BATTERY_LOW_VOLTAGE_TIMEOUT (2 * SECOND)
 #endif
 
-#ifdef TEST_THERMAL
+#if defined(TEST_THERMAL) || defined(TEST_THERMAL_HALT)
 #define CONFIG_CHIPSET_CAN_THROTTLE
 #define CONFIG_FANS 1
 #define CONFIG_I2C

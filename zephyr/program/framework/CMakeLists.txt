@@ -143,6 +143,8 @@ if(DEFINED CONFIG_BOARD_MARIGOLD OR DEFINED CONFIG_BOARD_SAKURA)
 		zephyr_library_sources("sakura/src/cpu_power.c")
 		zephyr_library_sources("sakura/src/led.c")
 		zephyr_library_sources("sakura/src/battery.c")
+		zephyr_library_sources("src/thermal_halt.c")
+		zephyr_library_sources("src/thermal_halt_record.c")
 	endif()
 	zephyr_include_directories("include/framework13")
 	zephyr_library_sources(

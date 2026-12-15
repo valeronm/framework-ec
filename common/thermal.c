@@ -42,6 +42,11 @@ __overridable void board_update_temperature_mk(enum temp_sensor_id id)
 }
 #endif
 
+__overridable bool thermal_halt_reading_over(int sensor, int temp, int limit)
+{
+	return temp > limit;
+}
+
 test_mockable_static void smi_sensor_failure_warning(void)
 {
 #ifdef CONFIG_CUSTOMIZED_DESIGN
@@ -131,7 +136,10 @@ static void thermal_control(void)
 			int release = thermal_params[i].temp_host_release[j];
 			if (limit) {
 				num_valid_limits[j]++;
-				if (t > limit) {
+				if (j == EC_TEMP_THRESH_HALT ?
+					    thermal_halt_reading_over(i, t,
+								      limit) :
+					    t > limit) {
 					count_over[j]++;
 				} else if (release) {
 					if (t < release)

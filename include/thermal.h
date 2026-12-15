@@ -23,6 +23,13 @@ extern struct ec_thermal_config thermal_params[];
 /* Helper function to compute percent cooling */
 int thermal_fan_percent(int low, int high, int cur);
 
+/**
+ * Called for every successful reading of a sensor that has a halt limit.
+ * temp and limit are in degrees K.
+ */
+__override_proto bool thermal_halt_reading_over(int sensor, int temp,
+						 int limit);
+
 /* Allow board custom fan control. Called after reading temperature sensors.
  *
  * @param fan Fan ID to control (0 to CONFIG_FANS)
