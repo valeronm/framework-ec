@@ -488,6 +488,12 @@ enum power_state power_handle_state(enum power_state state)
 		k_msleep(1);
 		gpio_pin_set_dt(GPIO_DT_FROM_NODELABEL(gpio_ec_soc_rsmrst_l), 0);
 
+		/*
+		 * A reboot requested for AP shutdown runs inside this call and
+		 * does not return.
+		 */
+		hook_notify(HOOK_CHIPSET_SHUTDOWN_COMPLETE);
+
 		/* set the PD chip system power state "S5" */
 		cypd_set_power_active();
 		return POWER_G3;
